@@ -19,7 +19,9 @@ rather than silently acking a partial batch.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
@@ -28,7 +30,7 @@ from pydantic import Field
 from scion_sdk.ingest import (
     ChangeSet,
     Entity,
-    IngestBinding,
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -37,7 +39,14 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("spark_mcp.kg")
 
-_BINDING = IngestBinding(connector="spark-mcp", stream="spark")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("spark-mcp", "spark")
 _BATCH_SIZE = 500
 
 
