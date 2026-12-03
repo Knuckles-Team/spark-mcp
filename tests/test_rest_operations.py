@@ -37,6 +37,7 @@ def test_list_jobs_hits_the_driver_with_status_filter() -> None:
     )
 
 
+@pytest.mark.spec("CONN-SPARK-MCP-SPARK4-R003")
 def test_history_server_is_selected_by_server() -> None:
     seen: list[str] = []
 

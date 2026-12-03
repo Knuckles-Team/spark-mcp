@@ -59,6 +59,7 @@ def _client_with_session(session, **kwargs):
     return client
 
 
+@pytest.mark.spec("CONN-SPARK-MCP-SPARK4-R001")
 def test_sql_returns_rows_and_columns():
     session = _FakeSession(sql_responses={"SELECT 1": ([{"one": 1}], ["one"])})
     client = _client_with_session(session)
@@ -114,6 +115,7 @@ def test_cancel_all_and_by_tag():
     }
 
 
+@pytest.mark.spec("CONN-SPARK-MCP-SPARK4-R004")
 def test_submit_transform_refuses_when_disabled():
     client = _client_with_session(_FakeSession(), enable_transforms=False)
 
