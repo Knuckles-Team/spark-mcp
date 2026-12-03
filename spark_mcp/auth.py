@@ -89,7 +89,7 @@ class _TokenCache:
             )
         except requests.RequestException as exc:
             raise SparkApiError(
-                f"Spark identity OAuth2 token mint failed (network): {exc}",
+                "Spark identity OAuth2 token mint failed: network error",
                 kind="unreachable",
             ) from exc
 

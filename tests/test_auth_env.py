@@ -81,7 +81,7 @@ def test_token_mint_sends_client_credentials_grant(monkeypatch):
         def json(self):
             return {"access_token": "tok-123", "expires_in": 300}
 
-    def _fake_post(url, data=None, timeout=None, verify=None):
+    def _fake_post(url, data=None, timeout=None, **kwargs):
         captured["url"] = url
         captured["data"] = data
         return _FakeResponse()
