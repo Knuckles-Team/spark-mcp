@@ -139,13 +139,6 @@ class SparkConnectBase(SparkRestOperations):
                     "attach_identity_token=True but no identity_token_provider was given"
                 )
             token = self.identity_token_provider()
-            # Mask the token for logging/safe display purposes.
-            masked_for_log = (
-                token[:4] + "..." + token[-4:]
-                if len(token) > 8
-                else "***"
-            )
-            logger.debug("Attaching identity token for Spark Connect session")
             params.append(f"token={token}")
         if params:
             uri = uri.rstrip("/") + "/;" + ";".join(params)
