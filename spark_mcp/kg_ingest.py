@@ -29,8 +29,8 @@ from fastmcp import FastMCP
 from pydantic import Field
 from scion_sdk.ingest import (
     ChangeSet,
-    ContractSource,
     Entity,
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
