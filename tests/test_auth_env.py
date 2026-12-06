@@ -53,7 +53,8 @@ def test_get_client_defaults_identity_attach_disabled(monkeypatch):
     client = auth_module.get_client()
 
     assert client.attach_identity_token is False
-    assert client.use_ssl is False
+    # TLS is the default for new deployments (CONN-SPARK-MCP-SPARK4-R006).
+    assert client.use_ssl is True
 
 
 def test_get_client_honors_lakehouse_scope_override(monkeypatch):

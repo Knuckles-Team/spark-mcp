@@ -39,6 +39,8 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
+from scion_sdk.exceptions import AuthError
+
 from spark_mcp.api.api_client_base import (
     LAKEHOUSE_CATALOG_NAME,
     LAKEHOUSE_CATALOG_SCOPE,
@@ -126,13 +128,15 @@ class SparkConnectBase(SparkRestOperations):
             params.append("use_ssl=true")
         if self.attach_identity_token:
             if not self.use_ssl:
-                raise SparkApiError(
-                    "attach_identity_token=True requires use_ssl=True (pyspark's "
-                    "ChannelBuilder forces a secure channel once a token is set) — "
-                    "the deployed spark-connect Service is plaintext today, so "
-                    "identity-token attach cannot be enabled without TLS in front "
-                    "of it (a platform gap, not something this client papers over)",
-                    kind="disabled",
+                # An identity credential must never cross a plaintext session:
+                # attaching a token forces a secure channel, so refuse rather
+                # than silently downgrade to plaintext.
+                raise AuthError(
+                    "PLAINTEXT_IDENTITY_REFUSED: attach_identity_token=True "
+                    "requires use_ssl=True (pyspark's ChannelBuilder forces a "
+                    "secure channel once a token is set). Enable TLS in front "
+                    "of the spark-connect endpoint, or leave the identity token "
+                    "unattached; a plaintext session never carries a credential.",
                 )
             if self.identity_token_provider is None:
                 raise SparkApiError(
