@@ -9,3 +9,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T003 [US3] CONN-SPARK-MCP-SPARK4-R003 Monitoring REST reads.
 - [ ] T004 [US4] CONN-SPARK-MCP-SPARK4-R004 Governed transform submit.
 - [ ] T005 [US5] CONN-SPARK-MCP-SPARK4-R005 Source-build dependency.
+- [ ] T006 [US6] CONN-SPARK-MCP-SPARK4-R006 TLS-default Spark Connect.
