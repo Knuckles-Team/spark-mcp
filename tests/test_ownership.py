@@ -26,9 +26,7 @@ from spark_mcp.api.api_client_spark import SparkApi
 class _FakeSession:
     version = "3.5.9"
 
-    def sql(
-        self, query
-    ):  # pragma: no cover - never reached, transform is refused first
+    def sql(self, query):  # never reached, transform is refused first
         raise AssertionError("submit_transform must refuse before touching Spark")
 
 
