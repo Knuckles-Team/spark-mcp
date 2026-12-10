@@ -9,6 +9,7 @@ The `spark-mcp` server serves its packaged skills, prompts and ontology to any c
 ## Delivery mapping
 
 Component: spark-mcp connector
+Part: conn.data.spark-mcp — spark-mcp
 
 Code: ../../spark_mcp/__init__.py
 

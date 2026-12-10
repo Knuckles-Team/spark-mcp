@@ -17,6 +17,7 @@ In scope: Spark Connect queries, catalog reads, monitoring REST reads, the gover
 ## Delivery mapping
 
 Component: spark-mcp connector
+Part: conn.data.spark-mcp — spark-mcp
 
 Code: ../../spark_mcp/__init__.py
 
