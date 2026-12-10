@@ -16,6 +16,14 @@ Connect port with TLS. Flip both ``SPARK_CONNECT_ATTACH_IDENTITY_TOKEN=true`` an
 ``SPARK_CONNECT_USE_SSL=true`` once that lands; until then this module still mints
 the token (proving the credential path works end-to-end) but ``api_client_spark``
 refuses to attach it over a plaintext channel rather than silently downgrading.
+
+**TLS default (CONN-SPARK-MCP-SPARK4-R006):** ``SPARK_CONNECT_USE_SSL`` now
+defaults to ``true`` — new Spark Connect deployments run over TLS by default. A
+live plaintext deployment keeps serving by setting ``SPARK_CONNECT_USE_SSL=false``
+explicitly, which logs a one-time deprecation warning; that opt-out is
+transitional. No identity credential crosses a plaintext session: attaching an
+identity token over a non-TLS channel refuses with ``PLAINTEXT_IDENTITY_REFUSED``
+(a ``scion_sdk.exceptions.AuthError``).
 """
 
 from __future__ import annotations
@@ -39,6 +47,28 @@ _DEFAULT_TOKEN_TTL_S = 60.0
 DEFAULT_SPARK_CONNECT_URL = "sc://spark-connect.apps.svc:15002"
 DEFAULT_SPARK_UI_URL = "http://spark-runner.apps.svc:4040"
 DEFAULT_SPARK_HISTORY_URL = "http://spark-history.apps.svc:18080"
+
+#: A one-time warning for operators who explicitly opt out of TLS.
+_plaintext_optout_warned = False
+
+
+def _warn_plaintext_optout_once() -> None:
+    """Warn once per process that a plaintext Spark Connect session is deprecated.
+
+    TLS is the default for new deployments (``SPARK_CONNECT_USE_SSL`` defaults to
+    ``true``); an explicit ``SPARK_CONNECT_USE_SSL=false`` is a transitional
+    opt-out for a live plaintext deployment and never carries an identity token.
+    """
+    global _plaintext_optout_warned
+    if _plaintext_optout_warned:
+        return
+    _plaintext_optout_warned = True
+    logger.warning(
+        "SPARK_CONNECT_USE_SSL is explicitly disabled: the Spark Connect session "
+        "runs over plaintext gRPC. TLS is the default for new deployments; the "
+        "plaintext opt-out is transitional and must not carry an identity token "
+        "(PLAINTEXT_IDENTITY_REFUSED)."
+    )
 
 
 class _TokenCache:
@@ -169,11 +199,15 @@ def get_client() -> Api:
         "true",
         "yes",
     )
-    use_ssl = str(setting("SPARK_CONNECT_USE_SSL", "false")).lower() in (
+    use_ssl = str(setting("SPARK_CONNECT_USE_SSL", "true")).lower() in (
         "1",
         "true",
         "yes",
     )
+    if not use_ssl:
+        # TLS is the default for new deployments; an explicit opt-out is a
+        # transitional plaintext session and is warned once per process.
+        _warn_plaintext_optout_once()
     enable_transforms = str(setting("SPARK_ENABLE_TRANSFORMS", "false")).lower() in (
         "1",
         "true",
