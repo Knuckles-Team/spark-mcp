@@ -155,7 +155,7 @@ class SparkConnectBase(SparkRestOperations):
                 return self._session
             try:
                 from pyspark.sql.connect.session import SparkSession
-            except ImportError as exc:  # pragma: no cover - env-dependent
+            except ImportError as exc:  # env-dependent
                 raise SparkApiError(
                     f"pyspark-client is not importable: {exc}", kind="unreachable"
                 ) from exc
@@ -171,7 +171,7 @@ class SparkConnectBase(SparkRestOperations):
             )
             try:
                 session = builder.getOrCreate()
-            except Exception as exc:  # noqa: BLE001 - reclassified below
+            except Exception as exc:  # reclassified below
                 raise SparkApiError(
                     f"Spark Connect session build failed against {self.remote_url!r}: {exc}",
                     kind="unreachable",
@@ -184,7 +184,7 @@ class SparkConnectBase(SparkRestOperations):
             if self._session is not None:
                 try:
                     self._session.stop()
-                except Exception:  # noqa: BLE001  # nosec B110 - best-effort teardown
+                except Exception:  # best-effort teardown
                     pass
                 self._session = None
 
@@ -200,7 +200,7 @@ class SparkApi(SparkConnectBase):
     def _frame_rows(self, df: Any, limit: int) -> dict[str, Any]:
         try:
             rows = df.limit(limit).collect()
-        except Exception as exc:  # noqa: BLE001 - reclassified into a typed error
+        except Exception as exc:  # reclassified into a typed error
             raise SparkApiError(
                 f"Spark query failed: {exc}", kind="job_failed"
             ) from exc
@@ -242,7 +242,7 @@ class SparkApi(SparkConnectBase):
                         for c in order_by
                     ]
                 )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(
                 f"query_table failed for {table!r}: {exc}", kind="job_failed"
             ) from exc
@@ -257,7 +257,7 @@ class SparkApi(SparkConnectBase):
             if where:
                 df = df.where(where)
             count = df.count()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(
                 f"count_rows failed for {table!r}: {exc}", kind="job_failed"
             ) from exc
@@ -281,7 +281,7 @@ class SparkApi(SparkConnectBase):
             if columns:
                 df = df.select(*columns)
             summary = df.summary(*(statistics or []))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(
                 f"summarize_table failed for {table!r}: {exc}", kind="job_failed"
             ) from exc
@@ -298,8 +298,10 @@ class SparkApi(SparkConnectBase):
         """Return Spark's query plan for one SQL statement without running it."""
         session = self.get_session()
         try:
-            rows = session.sql(f"EXPLAIN {mode.upper()} {query}").collect()  # nosec B608 - EXPLAIN only
-        except Exception as exc:  # noqa: BLE001
+            rows = session.sql(
+                f"EXPLAIN {mode.upper()} {query}"
+            ).collect()  # EXPLAIN only
+        except Exception as exc:
             raise SparkApiError(f"explain failed: {exc}", kind="job_failed") from exc
         return {"mode": mode, "plan": "\n".join(str(r[0]) for r in rows)}
 
@@ -307,7 +309,7 @@ class SparkApi(SparkConnectBase):
     def _catalog_call(self, what: str, call: Any) -> list[dict[str, Any]]:
         try:
             return [{k: v for k, v in item._asdict().items()} for item in call()]
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(f"{what} failed: {exc}", kind="job_failed") from exc
 
     @_verb("GET")
@@ -366,7 +368,7 @@ class SparkApi(SparkConnectBase):
                 "catalog": session.catalog.currentCatalog(),
                 "database": session.catalog.currentDatabase(),
             }
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(
                 f"current catalog failed: {exc}", kind="job_failed"
             ) from exc
@@ -386,7 +388,7 @@ class SparkApi(SparkConnectBase):
             rows = df.limit(row_limit).collect()
         except SparkApiError:
             raise
-        except Exception as exc:  # noqa: BLE001 - reclassified into a typed error
+        except Exception as exc:  # reclassified into a typed error
             raise SparkApiError(
                 f"Spark SQL execution failed: {exc}", kind="job_failed"
             ) from exc
@@ -407,7 +409,7 @@ class SparkApi(SparkConnectBase):
                 {"name": f.name, "type": str(f.dataType), "nullable": f.nullable}
                 for f in df.schema.fields
             ]
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(
                 f"describe failed for {table!r}: {exc}", kind="job_failed"
             ) from exc
@@ -422,7 +424,7 @@ class SparkApi(SparkConnectBase):
                 interrupted = session.interruptTag(tag)
             else:
                 interrupted = session.interruptAll()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise SparkApiError(f"cancel failed: {exc}", kind="job_failed") from exc
         return {"interrupted_operation_ids": list(interrupted or []), "tag": tag}
 
@@ -468,7 +470,7 @@ class SparkApi(SparkConnectBase):
         """
         try:
             result = self.sql(
-                f"SELECT snapshot_id FROM {table}.snapshots ORDER BY committed_at DESC LIMIT 1"  # nosec B608 - table is an approval-gated manifest input
+                f"SELECT snapshot_id FROM {table}.snapshots ORDER BY committed_at DESC LIMIT 1"  # table is an approval-gated manifest input
             )
             rows = result.get("rows") or []
             return str(rows[0]["snapshot_id"]) if rows else None
@@ -530,9 +532,9 @@ class SparkApi(SparkConnectBase):
                 for ref in inputs:
                     alias = ref["table"].rsplit(".", 1)[-1]
                     namespace[alias] = session.table(self._versioned_select(ref))
-                df = eval(  # nosec B307 - constrained namespace, write- and approval-gated
+                df = eval(  # constrained namespace, write- and approval-gated
                     body, {"__builtins__": {}}, namespace
-                )  # noqa: S307 - constrained namespace, write-gated + approval-gated
+                )  # constrained namespace, write-gated + approval-gated
                 row_count = df.count()
                 mode = output.get("mode", "append")
                 writer = df.write.format("iceberg")
@@ -559,7 +561,7 @@ class SparkApi(SparkConnectBase):
             record["completed_at"] = datetime.now(UTC).isoformat()
             self._store_run(record)
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             record["status"] = "failed"
             record["error"] = str(exc)
             record["row_count"] = None
@@ -673,6 +675,6 @@ class SparkApi(SparkConnectBase):
         if session_live:
             try:
                 status["spark_version"] = self._session.version
-            except Exception:  # noqa: BLE001
+            except Exception:
                 status["spark_version"] = None
         return status

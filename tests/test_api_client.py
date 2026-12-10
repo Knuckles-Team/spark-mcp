@@ -18,7 +18,7 @@ class _FakeRow:
     def __init__(self, data):
         self._data = data
 
-    def asDict(self, recursive=False):  # noqa: N802 - matches pyspark's Row API
+    def asDict(self, recursive=False):  # matches pyspark's Row API
         return dict(self._data)
 
 
@@ -46,10 +46,10 @@ class _FakeSession:
         rows, columns = self._sql_responses.get(query, ([], []))
         return _FakeDataFrame(rows, columns)
 
-    def interruptAll(self):  # noqa: N802
+    def interruptAll(self):
         return ["op-1"]
 
-    def interruptTag(self, tag):  # noqa: N802
+    def interruptTag(self, tag):
         return [f"op-{tag}"]
 
 
