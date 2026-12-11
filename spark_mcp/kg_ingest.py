@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 
 from fastmcp import FastMCP
 from pydantic import Field
+from scion_sdk.exceptions import RefusalError
 from scion_sdk.ingest import (
     ChangeSet,
     ContractSource,
@@ -287,5 +288,7 @@ def register_ingest_tools(mcp: FastMCP) -> None:
         result = api.list_transform_runs(limit=1000)
         run_record = next((r for r in result["runs"] if r["run_id"] == run_id), None)
         if run_record is None:
-            raise ValueError(f"no TransformRun found for run_id={run_id!r}")
+            raise RefusalError(
+                "NOT_FOUND", f"no TransformRun found for run_id={run_id!r}"
+            )
         return await ingest_run(run_record, remote_url=api.remote_url)
