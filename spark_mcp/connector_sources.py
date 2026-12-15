@@ -32,6 +32,28 @@ SOURCES = (
         text_field="name",
         title_field="name",
     ),
+    source_meta(
+        tool="spark_list_executors",
+        source_id="spark-executor-hosts",
+        record_type="SparkApplication",
+        id_field="id",
+        preset={"doc_type": "spark_executor", "params_style": "args"},
+        records_path="items",
+        server="spark-mcp",
+        for_each={
+            "source": "spark-applications",
+            "argument": "app_id",
+            "field": "id",
+        },
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "hostPort",
+                "contract": "workload-inventory-link",
+                "role": "peer",
+            },
+        ],
+    ),
 )
 
 SCHEMA_MAPPINGS = {
