@@ -8,3 +8,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T002 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R002 The pack extends only the core ontology.
 - [x] T003 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
 - [ ] T004 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R004 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T005 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.17 line: move the pin, relock, and rebind the renamed test.
+- [ ] T006 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R005 Driver host fan-out: declare the executor-hosts source over the executors read, emit the workload-inventory-link peer edge, and bind the emission, refusal and read-back tests.
