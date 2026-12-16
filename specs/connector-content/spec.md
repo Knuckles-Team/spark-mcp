@@ -77,3 +77,5 @@ The `SparkApplication` records of this connector join the fleet through the shar
 - OWL: `ManagedHost` hasLinkKey LinkKey; `HardwareNode` hasLinkKey LinkKey; `SparkApplication` hasLinkKey LinkKey; core:sameHost is derived over the shared key node
 - SHACL: a managed host or hardware node whose name is a loopback carries no host key; two records that share a key node name the same lower-case host
 - UQL: SELECT ?a ?m WHERE { ?a a :SparkApplication ; core:sameHost ?h . ?m a :ManagedHost ; core:sameHost ?h }
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-SPARK-MCP-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).
