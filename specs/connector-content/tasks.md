@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T008 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R007 Data engineer agent: build and rerun governed transforms on lakehouse tables.
 - [ ] T009 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R008 Spark operator agent.
 - [ ] T010 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R009 Platform reliability engineer agent: find why Spark work is slow or failing and stop runaway work.
+- [ ] T011 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R010 The connector declares what it provides to the core.
