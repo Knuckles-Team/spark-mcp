@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` (planned) | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R002` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The packaged Turtle redeclares no core class or property. |
+| T-003 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `spark-mcp-data-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `spark-mcp-data-engineer` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `spark-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `spark-mcp-platform-reliability-engineer` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

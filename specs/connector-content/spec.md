@@ -36,10 +36,18 @@ The fleet operator and the engine rely on this behaviour of `spark-mcp`: `pyproj
 
 - **FR-001**: Default content. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The packaged ontology extends only the core ontology and redeclares no core term (`CONN-SPARK-MCP-CONNECTOR-CONTENT-R002`).
+- **FR-003**: Data analyst agent: answer questions from lakehouse tables with bounded reads. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Data engineer agent: build and rerun governed transforms on lakehouse tables. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-005**: Spark operator agent. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Platform reliability engineer agent: find why Spark work is slow or failing and stop runaway work. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `spark-mcp-data-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-003**: The prompt `spark-mcp-data-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `spark-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-005**: The prompt `spark-mcp-platform-reliability-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SPARK-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Assumptions
 
@@ -52,6 +60,10 @@ The fleet operator and the engine rely on this behaviour of `spark-mcp`: `pyproj
 |---|---|---|---|---|
 | FR-001 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-SPARK-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

@@ -221,6 +221,10 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-SPARK-MCP-CONNECTOR-CONTENT-R001`: `spark-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `spark_mcp:connector` (`spark_mcp/__init__.py:8`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
+- `CONN-SPARK-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `spark_mcp/prompts/spark-mcp-data-analyst.json` served by the SDK from the package.
+- `CONN-SPARK-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `spark_mcp/prompts/spark-mcp-data-engineer.json` served by the SDK from the package.
+- `CONN-SPARK-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `spark_mcp/prompts/spark-mcp-operator.json` served by the SDK from the package.
+- `CONN-SPARK-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `spark_mcp/prompts/spark-mcp-platform-reliability-engineer.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
