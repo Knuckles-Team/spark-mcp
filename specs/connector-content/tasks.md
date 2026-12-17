@@ -10,3 +10,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T004 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R004 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T005 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [x] T006 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R005 Driver host fan-out: declare the executor-hosts source over the executors read, emit the workload-inventory-link peer edge, and bind the emission, refusal and read-back tests.
+- [ ] T007 [US1] CONN-SPARK-MCP-CONNECTOR-CONTENT-R006 The connector declares what it provides to the core.
