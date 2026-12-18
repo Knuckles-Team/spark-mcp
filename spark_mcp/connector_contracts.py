@@ -805,4 +805,5 @@ ROLES = (
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
     "spark_ingest_run": "write",
+    "spark_submit_transform": "destructive",
 }
